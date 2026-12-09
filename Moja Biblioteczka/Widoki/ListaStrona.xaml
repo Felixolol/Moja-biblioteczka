@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Moja_Biblioteczka.ViewModele"
+             xmlns:m="clr-namespace:Moja_Biblioteczka.Modele"
+             x:Class="Moja_Biblioteczka.Widoki.ListaStrona"
+             x:DataType="vm:ListaViewModel"
+             Title="Książki">
+    <Grid RowDefinitions="*,Auto" Padding="10">
+        <Label Text="Brak wpisów – dodaj pierwszy" IsVisible="{Binding Pusta}"
+               HorizontalOptions="Center" VerticalOptions="Center" />
+        <CollectionView ItemsSource="{Binding Ksiazki}"
+                        SelectionMode="Single"
+                        SelectedItem="{Binding Wybrana}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="m:Ksiazka">
+                    <VerticalStackLayout Padding="5">
+                        <Label Text="{Binding Tytul}" FontAttributes="Bold" />
+                        <Label Text="{Binding Autor}" />
+                        <Label Text="{Binding Status}" FontSize="12" />
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <Button Grid.Row="1" Text="Dodaj książkę" Command="{Binding DodajCommand}" />
+    </Grid>
+</ContentPage>
