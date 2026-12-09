@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="Moja Biblioteczka.Tests/Moja Biblioteczka.Tests.csproj" />
   <Project Path="Moja Biblioteczka/Moja Biblioteczka.csproj" />
 </Solution>

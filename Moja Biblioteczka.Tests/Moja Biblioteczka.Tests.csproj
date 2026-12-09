@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>Moja_Biblioteczka.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+  </ItemGroup>
+
+  <!--
+    Projekt aplikacji celuje tylko w platformy MAUI (android/ios/...), więc nie da się
+    go zwyczajnie dodać jako ProjectReference do projektu net10.0.
+    Dlatego kompilujemy testowane pliki bezpośrednio (linki) z projektu aplikacji,
+    a typy MAUI używane przez ViewModele (Shell, Preferences, QueryProperty)
+    zastępujemy lekkimi atrapami z pliku Atrapy/MauiAtrapy.cs.
+  -->
+  <ItemGroup>
+    <Compile Include="..\Moja Biblioteczka\Modele\*.cs" Link="Testowane\Modele\%(Filename)%(Extension)" />
+    <Compile Include="..\Moja Biblioteczka\Serwisy\*.cs" Link="Testowane\Serwisy\%(Filename)%(Extension)" />
+    <Compile Include="..\Moja Biblioteczka\ViewModele\*.cs" Link="Testowane\ViewModele\%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <Using Include="Microsoft.Maui.Controls" />
+    <Using Include="Microsoft.Maui.Storage" />
+  </ItemGroup>
+
+</Project>
