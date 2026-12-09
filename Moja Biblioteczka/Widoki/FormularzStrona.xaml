@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Moja_Biblioteczka.ViewModele"
+             x:Class="Moja_Biblioteczka.Widoki.FormularzStrona"
+             x:DataType="vm:FormularzViewModel"
+             Title="Książka">
+    <ScrollView>
+        <VerticalStackLayout Padding="15" Spacing="5">
+            <Entry Placeholder="Tytuł" Text="{Binding Tytul}" />
+            <Label Text="{Binding BladTytulu}" TextColor="Red" />
+
+            <Entry Placeholder="Autor" Text="{Binding Autor}" />
+            <Label Text="{Binding BladAutora}" TextColor="Red" />
+
+            <Picker Title="Status" ItemsSource="{Binding Statusy}"
+                    SelectedIndex="{Binding StatusIndeks}" />
+
+            <Entry Placeholder="Ocena 1–5" Text="{Binding OcenaTekst}" Keyboard="Numeric" />
+            <Label Text="{Binding BladOceny}" TextColor="Red" />
+
+            <Editor Placeholder="Notatka" Text="{Binding Notatka}" HeightRequest="100" />
+
+            <Button Text="Zapisz" Command="{Binding ZapiszCommand}" />
+            <Button Text="Usuń" Command="{Binding UsunCommand}"
+                    IsVisible="{Binding CzyEdycja}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
