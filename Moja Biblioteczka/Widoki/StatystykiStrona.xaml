@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Moja_Biblioteczka.ViewModele"
+             x:Class="Moja_Biblioteczka.Widoki.StatystykiStrona"
+             x:DataType="vm:StatystykiViewModel"
+             Title="Statystyki">
+    <VerticalStackLayout Padding="20" Spacing="10">
+        <Entry Placeholder="Twoje imię" Text="{Binding Imie}" />
+        <Label Text="{Binding Przeczytane, StringFormat='Przeczytane: {0}'}" />
+        <Label Text="{Binding Czytam, StringFormat='Czytam: {0}'}" />
+        <Label Text="{Binding DoPrzeczytania, StringFormat='Do przeczytania: {0}'}" />
+        <Label Text="{Binding Srednia, StringFormat='Średnia ocena: {0:F1}'}" />
+    </VerticalStackLayout>
+</ContentPage>
