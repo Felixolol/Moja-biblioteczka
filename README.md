@@ -1,79 +1,56 @@
+@"
 # Moja Biblioteczka
 
-Aplikacja mobilna napisana w **.NET MAUI** do prowadzenia osobistej biblioteczki.
-Pozwala zapisywać książki, oznaczać postęp czytania, oceniać je i oglądać proste statystyki.
+Aplikacja wieloplatformowa (.NET MAUI) służąca do zarządzania domowym księgozbiorem, katalogowania przeczytanych pozycji, pobierania informacji o książkach z zewnętrznego API (Open Library) oraz śledzenia statystyk czytelniczych.
 
-## Funkcje
+**Autor:** Jakub Feliciak
 
-- **Lista książek** – wyświetla tytuł, autora i status każdej książki; komunikat, gdy lista jest pusta.
-- **Dodawanie i edycja** – formularz z polami: tytuł, autor, status, ocena (1–5) i notatka.
-- **Usuwanie** – przycisk dostępny przy edycji istniejącej książki.
-- **Walidacja** – tytuł i autor są wymagane, ocena może być pusta albo liczbą od 1 do 5; błędy są pokazywane pod polami.
-- **Statusy** – „Do przeczytania”, „Czytam”, „Przeczytana”.
-- **Statystyki** – liczba książek w każdym statusie i średnia ocena (książki bez oceny są pomijane).
-- **Imię użytkownika** – zapamiętywane w ustawieniach aplikacji (`Preferences`).
-- **Trwałe dane** – książki zapisywane w lokalnym pliku JSON.
+---
 
-## Wymagania
+## Technologie i architektura
 
-- .NET SDK 10 z zainstalowanym workloadem **.NET MAUI**
-- Visual Studio z obsługą .NET MAUI (lub `dotnet` CLI)
-- Dla wybranej platformy: emulator/urządzenie Android, symulator iOS, macOS (Mac Catalyst) albo Windows 10 (build 17763+)
+* **Framework:** .NET MAUI (C# / XAML)
+* **Wzorzec architektoniczny:** MVVM (*Model – View – ViewModel*)
+* **Integracje zewnętrzne:** Open Library API (`OpenLibraryService`)
+* **Testy jednostkowe:** xUnit / NUnit (`Moja Biblioteczka.Tests`)
 
-Zależności NuGet:
+### Struktura projektu
+* `Modele/` – modele danych (`Ksiazka.cs`)
+* `Widoki/` – interfejs użytkownika w XAML (`ListaStrona`, `FormularzStrona`, `StatystykiStrona`)
+* `ViewModele/` – logika prezentacji i powiązania danych (`ListaViewModel`, `FormularzViewModel`, `StatystykiViewModel`)
+* `Serwisy/` – logika biznesowa, przechowywanie danych, walidacja oraz komunikacja z API (`MagazynKsiazek`, `OpenLibraryService`, `Statystyki`, `WalidatorKsiazki`)
+* `Moja Biblioteczka.Tests/` – testy jednostkowe logiki i walidacji
 
-| Pakiet | Wersja |
-| --- | --- |
-| Microsoft.Maui.Controls | 10.0.20 |
-| CommunityToolkit.Mvvm | 8.4.2 |
-| Microsoft.Extensions.Logging.Debug | 10.0.1 |
+---
 
-## Uruchomienie
+## Instrukcja uruchomienia
 
-```bash
-git clone <adres-repozytorium>
-cd <folder-repozytorium>
-dotnet workload install maui
-dotnet build "Moja Biblioteczka/Moja Biblioteczka.csproj" -f net10.0-android
-```
+### Wymagania wstępne
+* **Visual Studio 2022 / 2026** z zainstalowanym obciążeniem **Programowanie aplikacji wieloplatformowych .NET (.NET MAUI)**
+* **.NET SDK** (zgodny z wersją w pliku `Moja Biblioteczka.csproj`)
+* Emulator Androida lub włączony tryb dewelopera w systemie Windows (dla celu `Windows Machine`)
 
-Najwygodniej otworzyć plik `Moja Biblioteczka.slnx` w Visual Studio, wybrać platformę docelową i uruchomić projekt (F5).
+### Kroki uruchomienia
+1. **Sklonuj repozytorium:**
+   ```bash
+   git clone https://github.com/Felixolol/Moja-biblioteczka
+   ```
+2. **Otwórz rozwiązanie:**
+   Przejdź do folderu `Moja Biblioteczka` i otwórz plik `Moja Biblioteczka.slnx` w programie Visual Studio.
+3. **Przywróć pakiety NuGet:**
+   Visual Studio automatycznie przywróci pakiety przy otwieraniu projektu.
+4. **Wybierz urządzenie docelowe i uruchom:**
+   Na górnym pasku wybierz platformę (np. **Windows Machine** lub **Android Emulator**) i kliknij **Uruchom** (`F5`).
 
-Dostępne platformy docelowe: `net10.0-android`, `net10.0-ios`, `net10.0-maccatalyst`, `net10.0-windows10.0.19041.0` (iOS i Mac Catalyst tylko poza Linuksem, Windows tylko na Windowsie).
+---
 
-## Architektura
+## Uruchamianie testów
 
-Aplikacja używa wzorca **MVVM** (CommunityToolkit.Mvvm) i wstrzykiwania zależności (`MauiProgram`).
+1. W Visual Studio otwórz **Test -> Eksplorator testów** (`Ctrl + E, T`).
+2. Kliknij **Uruchom wszystkie testy** (`Ctrl + R, V`).
+3. Wszystkie testy z projektu `Moja Biblioteczka.Tests` powinny zakończyć się statusem **Zaliczony**.
 
-```
-Moja Biblioteczka/
-├── Modele/          Ksiazka – model danych i stałe statusów
-├── Serwisy/
-│   ├── MagazynKsiazek.cs      zapis i odczyt książek z pliku JSON
-│   ├── WalidatorKsiazki.cs    klasa Walidator – sprawdzanie pól formularza
-│   ├── Statystyki.cs          liczenie statusów i średniej oceny
-│   └── OpenLibraryService.cs  pobieranie tytułu i autora z Open Library po ISBN
-├── ViewModele/      ListaViewModel, FormularzViewModel, StatystykiViewModel
-├── Widoki/          ListaStrona, FormularzStrona, StatystykiStrona (XAML)
-├── AppShell.xaml    nawigacja: zakładki „Książki” i „Statystyki”
-├── MauiProgram.cs   rejestracja serwisów, ViewModeli i stron
-└── Platforms/       kod specyficzny dla Android, iOS, Mac Catalyst, Windows
-```
+---
 
-### Przepływ danych
-
-1. `ListaStrona` przy każdym wyświetleniu odświeża listę z `MagazynKsiazek`.
-2. Kliknięcie książki otwiera `FormularzStrona` z parametrem `Id` (nawigacja Shell); „Dodaj książkę” otwiera pusty formularz.
-3. `FormularzViewModel` waliduje pola przez `Walidator`, zapisuje książkę w `MagazynKsiazek` i wraca do listy.
-4. `StatystykiViewModel` przelicza statystyki na podstawie aktualnej zawartości magazynu.
-
-### Przechowywanie danych
-
-- Książki: plik `ksiazki.json` w folderze `FileSystem.AppDataDirectory` (prywatny folder aplikacji).
-- Imię użytkownika: `Preferences` pod kluczem `imie`.
-
-## Stan projektu
-
-- `OpenLibraryService` jest zaimplementowany, ale **nie jest jeszcze podłączony** do interfejsu (brak pola ISBN w formularzu i rejestracji w DI).
-- Szablonowy `MainPage` z projektu startowego nie jest używany przez aplikację.
-- Projekt testów xUnit i scenariusze testów ręcznych – do dodania.
+## Dokumentacja
+Pełna dokumentacja projektu znajduje się w pliku [`Feliciak_Jakub_Dokumentacja.pdf`](./Feliciak_Jakub_Dokumentacja.pdf).
